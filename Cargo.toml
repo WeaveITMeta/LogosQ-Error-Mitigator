@@ -1,0 +1,46 @@
+[package]
+name = "logosq-error-mitigator"
+version = "0.1.0"
+edition = "2021"
+authors = ["LogosQ Team"]
+description = "Real-time quantum error mitigation for NISQ devices"
+license = "MIT"
+repository = "https://github.com/WeaveITMeta/LogosQ-Error-Mitigator"
+documentation = "https://docs.rs/logosq-error-mitigator"
+readme = "README.md"
+keywords = ["quantum", "error-mitigation", "nisq", "zne", "pec"]
+categories = ["science", "simulation"]
+rust-version = "1.70"
+
+[features]
+default = []
+ai = ["tch"]
+gpu = ["cudarc"]
+hardware-calibration = ["reqwest", "tokio"]
+
+[dependencies]
+ndarray = "0.15"
+num-complex = "0.4"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+rand = "0.8"
+
+# Optional AI support
+tch = { version = "0.14", optional = true }
+
+# Optional GPU support
+cudarc = { version = "0.10", optional = true }
+
+# Optional hardware calibration
+reqwest = { version = "0.11", features = ["json"], optional = true }
+tokio = { version = "1.35", features = ["rt"], optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+approx = "0.5"
+
+[[bench]]
+name = "mitigation_benchmarks"
+harness = false
